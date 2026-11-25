@@ -1,21 +1,19 @@
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
+
+import { DB_NAME } from "../constants";
 
 const connectDB = async () => {
-  const mongoUri = process.env.MONGODB_URI;
-
-  if (!mongoUri) {
-    console.log("MongoDB URI not found. Starting server without database connection.");
-    return null;
-  }
-
   try {
-    const connectionInstance = await mongoose.connect(mongoUri);
-    console.log(`Database connected successfully: ${connectionInstance.connection.host}`);
-    return connectionInstance;
-  } catch (error) {
-    console.warn("MongoDB connection skipped. Set a valid MONGODB_URI to enable database access.");
-    return null;
-  }
-};
+    const connectionInstance = await mongoose.connect(
+      `${process.env.MONGODB_URI}/${DB_NAME}`
+    );
 
-module.exports = connectDB;
+    console.log(
+      `\n MongoDB connected !! DB HOST: ${connectionInstance.connection.host}`
+    );
+  } catch (error) {
+    console.log("MONGODB connection FAILED ", error);
+    process.exit(1);
+  }
+}
+export default connectDB;
